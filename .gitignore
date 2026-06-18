@@ -1,0 +1,24 @@
+# Local configuration and secrets
+config.json
+note.txt
+.env
+
+# Runtime state and logs
+controller_state.jsonl
+*.log
+*.exit
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

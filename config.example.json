@@ -1,0 +1,50 @@
+{
+  "ssh": {
+    "host": "example.remote.host",
+    "port": 22,
+    "username": "your-ssh-user",
+    "password": null,
+    "key_filename": "~/.ssh/id_ed25519",
+    "known_hosts_file": null,
+    "strict_host_key_checking": false,
+    "connect_timeout_seconds": 20
+  },
+  "remote": {
+    "repo_root": "/home/your-user/projects/target-repo",
+    "workspace_root": "/home/your-user/projects/code-uplift-work",
+    "script_dir": "/home/your-user/projects/code-uplift-work/scripts",
+    "logs_dir": "/home/your-user/projects/code-uplift-work/logs",
+    "patches_dir": "/home/your-user/projects/code-uplift-work/patches"
+  },
+  "build": {
+    "build_command": "make -k all",
+    "rebuild_command_template": "make {target}",
+    "rebuild_target": "all",
+    "build_timeout_seconds": 1800,
+    "rebuild_timeout_seconds": 1800,
+    "smoke_test_command": "ksh /home/your-user/projects/code-uplift-work/scripts/smoke_test.ksh /home/your-user/projects/target-repo",
+    "smoke_timeout_seconds": 300
+  },
+  "ai": {
+    "model": "gpt-5",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 2500
+  },
+  "policy": {
+    "max_iterations": 5,
+    "context_before": 35,
+    "context_after": 35,
+    "apply_prompt_default": true,
+    "apply_prompt_timeout_seconds": 3,
+    "max_files_per_patch": 3,
+    "allow_apply_without_prompt": false,
+    "block_generated_proc_output": true,
+    "generated_path_keywords": ["generated", "gen", "proc_out"],
+    "blocked_extensions": [".o", ".a", ".so", ".exe", ".dll"],
+    "allowed_source_extensions": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".pc", ".pcc", ".mk"],
+    "max_patch_bytes": 120000
+  },
+  "state": {
+    "path": "controller_state.jsonl"
+  }
+}
